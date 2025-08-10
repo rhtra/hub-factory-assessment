@@ -1,0 +1,1098 @@
+openapi: 3.1.0
+info:
+  title: Marketing Platform
+  description: Provides core functionality for enterprise marketing services
+  version: 1.0.0
+paths:
+  /services:
+    post:
+      tags:
+        - services
+      summary: store new service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiService'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiServiceWithCredentials'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+    get:
+      tags:
+        - services
+      summary: get all services
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiService'
+        "400":
+          description: Bad Request
+        "404":
+          description:
+            Not Found  /services
+  /services/{key}:
+    get:
+      tags:
+        - services
+      summary: get a single serivce
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiService'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+    put:
+      tags:
+        - services
+      summary: updating existing service
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiService'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiService'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+        "401":
+          description: Unauthorized
+  /productSearch:
+    post:
+      tags:
+        - productSearch
+      summary: Search for products
+      description: Get list of Products (with reduced information).
+      parameters:
+        - name: pageNumber
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: locale
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiProductPage'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /productSearch/reindex:
+    post:
+      tags:
+        - productSearch
+      summary: Reindex the product search index
+      description: Reindex the product search index
+      responses:
+        "200":
+          description: Ok
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /products:
+    post:
+      tags:
+        - products
+      summary: store new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiFullProduct'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiFullProduct'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+    get:
+      tags:
+        - products
+      summary: get all products
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiFullProduct'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /products/{sku}:
+    get:
+      tags:
+        - products
+      summary: Get product by SKU
+      description: Get all of Products Details of a product by SKU.
+      parameters:
+        - name: sku
+          in: path
+          required: true
+          schema:
+            type: string
+#        - name: locale
+#          in: query
+#          required: true
+#          schema:
+#            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiFullProduct'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+  /customEntities:
+    get:
+      tags:
+        - customEntities
+      summary: get all custom entities specifications
+      description: get all custom entities specifications
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiCustomEntity'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+    post:
+      tags:
+        - customEntities
+      summary: store new custom Entity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiCustomEntity'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntity'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /customEntities/{key}:
+    get:
+      tags:
+        - customEntities
+      summary: get a single custom entity
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntity'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+    put:
+      tags:
+        - customEntities
+      summary: store update of existing custom Entity
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiCustomEntity'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntity'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+        "401":
+          description: Unauthorized
+  /customEntities/{key}/entries:
+    get:
+      tags:
+        - customEntityEntries
+      summary: get all entries for a given custom entity
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiCustomEntityEntry'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+    post:
+      tags:
+        - customEntityEntries
+      summary: store new custom Entity entry for the given custom entity
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiCustomEntityEntry'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntityEntry'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /customEntities/{key}/entries/search:
+    post:
+      tags:
+        - customEntityEntries
+      summary: get all entries for a given custom entity with pagination
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: query
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: pageNumber
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+            minimum: 0
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: sortProperty
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: sortDirection
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: expand
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Comma-separated list of references to expand (e.g., "ref1.identity,ref2.full")
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ApiFilter'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntityEntryPage'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+  /customEntities/{key}/entries/reindex:
+    post:
+      tags:
+        - customEntityEntries
+      summary: reindex all existing entries
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+  /customEntities/{key}/entries/{id}:
+    get:
+      tags:
+        - customEntityEntries
+      summary: get custom entity entry with id
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: expand
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Comma-separated list of references to expand (e.g., "ref1.identity,ref2.full")
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntityEntry'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+    put:
+      tags:
+        - customEntityEntries
+      summary: update existing custom Entity entry for the given id
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiCustomEntityEntry'
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiCustomEntityEntry'
+        "400":
+          description: Bad Request
+        "404":
+          description: Not found
+        "401":
+          description: Unauthorized
+    delete:
+      tags:
+        - customEntityEntries
+      summary: delete existing custom Entity entry for the given id
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+        "400":
+          description: Bad Request
+        "404":
+          description: Not found
+        "401":
+          description: Unauthorized
+  /customEntities/{key}/entries/upload:
+    post:
+      tags:
+        - customEntityEntries
+      summary: upload excel with entities
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Excel file containing entity entries to import
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiImportRequest'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /customEntities/{key}/entries/download:
+    post:
+      tags:
+        - customEntityEntries
+      summary: generate excel with entities
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiExportRequest'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /importRequests/{id}:
+    get:
+      tags:
+        - importRequests
+      summary: get import request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiImportRequest'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /importRequests/{id}/execute:
+    post:
+      tags:
+        - importRequests
+      summary: execute given import request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: createWithIds
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiImportRequest'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /exportRequests/{id}:
+    get:
+      tags:
+        - exportRequests
+      summary: get export request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiExportRequest'
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+  /exportRequests/{id}/download:
+    get:
+      tags:
+        - exportRequests
+      summary: download generated file if finished
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ok
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+components:
+  #  securitySchemes:
+  #    CookieAuth:
+  #      type: apiKey
+  #      in: cookie
+  #      name: JWT
+  schemas:
+    I18NString:
+        type: object
+        description: "A map of translations with language codes (e.g., 'de' for German, 'en' for English). Only specific language codes are allowed: ['de', 'en', 'fr']."
+        additionalProperties:
+          type: string
+#      type: object
+#      description: "A string with translations in specific languages."
+#      properties:
+#        de:
+#          type: string
+#          description: "German translation"
+#        en:
+#          type: string
+#          description: "English translation"
+#        fr:
+#          type: string
+#          description: "French translation"
+#      additionalProperties: false
+
+    ApiService:
+      required:
+        - name
+        - key
+        - productAttributes
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        key:
+          type: string
+        productAttributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomAttribute'
+    ApiServiceWithCredentials:
+      type: object
+      required:
+        - clientId
+        - clientSecret
+      allOf:
+        - $ref: '#/components/schemas/ApiService'
+        - properties:
+            clientId:
+              type: string
+            clientSecret:
+              type: string
+    ApiCustomState:
+      required:
+        - name
+        - key
+      properties:
+        name:
+          type: string
+        key:
+          type: string
+        isDefault:
+          type : boolean
+          default: false
+        isFinal:
+          type: boolean
+          default: false
+    ApiCustomStateTransition:
+      required:
+        - fromKey
+        - toKey
+      properties:
+        fromKey:
+          type: string
+        toKey:
+          type: string
+    ApiCustomStateRequiredFields:
+      required:
+        - stateKey
+        - fieldKeys
+      properties:
+        stateKey:
+          type: string
+        fieldKeys:
+          type: array
+          items:
+            type: string
+    ApiCustomStateFlow:
+      required:
+        - key
+        - states
+      properties:
+        id:
+          type: string
+        key:
+          type: string
+        states:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomState'
+        allowedTransitions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomStateTransition'
+        additionalRequiredFields:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomStateRequiredFields'
+    ApiCustomEntity:
+      required:
+        - name
+        - key
+        - attributes
+        - references
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        key:
+          type: string
+        stateFlow:
+          $ref: '#/components/schemas/ApiCustomStateFlow'
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomAttribute'
+        displayNameAttributeKey:
+          type: string
+          description: 'Key of the attribute that will provide the display name. Needs to be required and of type STRING or TSTRING'
+        references:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomReference'
+    ApiCustomAttribute:
+      required:
+        - name
+        - key
+        - type
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        key:
+          type: string
+        description:
+          type: string
+        required:
+          type: boolean
+          default: false
+        literals:
+          type: array
+          items:
+            type: string
+        searchable:
+          type: boolean
+          default: false
+        unique:
+          type: boolean
+          default: false
+        filterable:
+          type: boolean
+          default: false
+        sortable:
+          type: boolean
+          default: false
+        type:
+          type: string
+          enum:
+            - STRING
+            - TSTRING
+            - ENUM
+            - NUMBER
+            - BOOLEAN
+            - DATE
+            - DATETIME
+            - MAILADDRESS
+            - CURRENCY
+            - PRICE
+            - GENERIC_ADDRESS
+            - SPECIFIC_ADDRESS
+    ApiCustomReference:
+      required:
+        - name
+        - key
+        - cardinality
+        - targetEntityKey
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        key:
+          type: string
+        cardinality:
+          type: string
+          enum:
+            - SINGLE
+            - MANY_ORDERED
+        targetEntityKey:
+          type: string
+        required:
+          type: boolean
+          default: false
+        filterable:
+          type: boolean
+          default: false
+        sortable:
+          type: boolean
+          default: false
+    ApiCustomEntityEntry:
+      required:
+        - attributeValues
+        - referenceValues
+      properties:
+        id:
+          type: string
+        state:
+          type: string
+        attributeValues:
+          type: object
+        referenceValues:
+          type: object
+        parent:
+          type: string
+        children:
+          type: array
+          items:
+            type: string
+        _expansions:
+          type: object
+          description: Contains expanded reference data when using the expand query parameter
+    ApiReducedProduct:
+      required:
+        - name
+        - sku
+      type: object
+      properties:
+        id:
+          type: string
+        imageUrl:
+          type: string
+        sku:
+          type: string
+        name:
+          type: string
+        price:
+          description: The main Price of the product
+          $ref: '#/components/schemas/ApiPrice'
+    ApiFullProduct:
+      type: object
+      required: []
+      allOf:
+        - $ref: '#/components/schemas/ApiReducedProduct'
+        - properties:
+            description:
+              $ref: '#/components/schemas/I18NString'
+            attributeValues:
+              type: object
+            downloads:
+              type: object
+              properties:
+                datasheet:
+                  type: string
+                productHandling:
+                  type: string
+    ApiProductPage:
+      type: object
+      required:
+        - content
+        - meta
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiReducedProduct'
+        meta:
+          $ref: '#/components/schemas/ApiProductPageInfo'
+    ApiProductPageInfo:
+      type: object
+      required:
+        - pageNumber
+        - pageSize
+        - totalSize
+      properties:
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        totalSize:
+          type: integer
+          format: int32
+    ApiPrice:
+      required:
+        - currency
+        - amount
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+        currency:
+          description: The currency in ISO-4217 (three letters)
+          type: string
+
+    ApiImportRequest:
+      required:
+        - id
+        - state
+        - headers
+        - numRows
+      properties:
+        id:
+          type: string
+        numRows:
+          type: integer
+          format: int32
+        headers:
+          type: array
+          items:
+            type : string
+        state:
+          type: string
+          enum:
+            - OPEN
+            - INVALID
+            - RUNNING
+            - FAILED
+            - CLOSED
+        duration:
+          type: string
+        errorMessage:
+          type: string
+    ApiExportRequest:
+      required:
+        - id
+        - state
+        - numRows
+      properties:
+        id:
+          type: string
+        numRows:
+          type: integer
+          format: int32
+        duration:
+          type: string
+        state:
+          type: string
+          enum:
+            - OPEN
+            - INVALID
+            - RUNNING
+            - FAILED
+            - CLOSED
+        errorMessage:
+          type: string
+    ApiCustomEntityEntryPage:
+      type: object
+      required:
+        - content
+        - meta
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiCustomEntityEntry'
+        meta:
+          $ref: '#/components/schemas/ApiCustomEntityEntryPageInfo'
+    ApiCustomEntityEntryPageInfo:
+      type: object
+      required:
+        - pageNumber
+        - pageSize
+        - totalCount
+      properties:
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        totalCount:
+          type: integer
+          format: int64
+    ApiFilter:
+      type: object
+      # oneOf is currently not supported by the openapi generator - hence we use the more open approach here
+      required:
+        - type
+        - field
+      properties:
+        type:
+          type: string
+          enum:
+            - eq
+            - lt
+            - gt
+            - in
+            - isSet
+            - isNotSet
+        field:
+          type: string
+        value:
+          type: object
+        values:
+          type: array
+          items:
+            type: string
+
